@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        WasteWise AI - Admin Dashboard
+    </title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .vendor-card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-bottom: 15px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.08);
+
+        }
+
+        .vendor-card h3 {
+            margin-top: 0;
+        }
+
+        .status {
+
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            margin: 8px 0;
+
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .verified {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        button {
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            margin-right: 8px;
+
+            font-weight: bold;
+
+        }
+
+        .approve {
+            background: #198754;
+            color: white;
+        }
+
+        .reject {
+            background: #dc3545;
+            color: white;
+        }
+
+        .refresh {
+            background: #0d6efd;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        #vendorList {
+            max-width: 900px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <h1>
+        🛡️ WasteWise AI Admin Dashboard
+    </h1>
+
+
+    <div class="subtitle">
+
+        Vendor Verification & Management
+
+    </div>
+
+
+    <button
+        class="refresh"
+        onclick="loadVendors()"
+    >
+        🔄 Refresh Vendors
+    </button>
+
+
+    <div id="vendorList">
+
+        Loading vendors...
+
+    </div>
+
+
+<script>
+
+
+const API =
+    "http://127.0.0.1:5000";
+
+
+// ======================================================
+// LOAD VENDORS
+// ======================================================
+
+async function loadVendors() {
+
+    const container =
+        document.getElementById(
+            "vendorList"
+        );
+
+
+    container.innerHTML =
+        "Loading vendors...";
+
+
+    try {
+
+        const response =
+            await fetch(
+                API +
+                "/api/admin/vendors"
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (!result.success) {
+
+            container.innerHTML =
+                "❌ Failed to load vendors.";
+
+            return;
+        }
+
+
+        if (result.vendors.length === 0) {
+
+            container.innerHTML =
+                "No vendors registered.";
+
+            return;
+        }
+
+
+        container.innerHTML = "";
+
+
+        result.vendors.forEach(
+            function(vendor) {
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "vendor-card";
+
+
+                let statusClass =
+                    "pending";
+
+
+                if (
+                    vendor.status ===
+                    "Verified"
+                ) {
+
+                    statusClass =
+                        "verified";
+
+                }
+                else if (
+                    vendor.status ===
+                    "Rejected"
+                ) {
+
+                    statusClass =
+                        "rejected";
+
+                }
+
+
+                card.innerHTML = `
+
+                    <h3>
+                        🏢
+                        ${vendor.business_name}
+                    </h3>
+
+                    <p>
+                        <strong>Owner:</strong>
+                        ${vendor.owner_name}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${vendor.email}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        ${vendor.phone || "Not provided"}
+                    </p>
+
+                    <span
+                        class="status ${statusClass}"
+                    >
+                        ${vendor.status}
+                    </span>
+
+                    <br><br>
+
+                    ${
+                        vendor.status ===
+                        "Pending Verification"
+
+                        ?
+
+                        `
+                        <button
+                            class="approve"
+                            onclick="approveVendor(${vendor.vendor_id})"
+                        >
+                            ✅ Approve
+                        </button>
+
+                        <button
+                            class="reject"
+                            onclick="rejectVendor(${vendor.vendor_id})"
+                        >
+                            ❌ Reject
+                        </button>
+                        `
+
+                        :
+
+                        ""
+                    }
+
+                `;
+
+
+                container.appendChild(card);
+
+            }
+        );
+
+    }
+    catch(error) {
+
+        console.error(error);
+
+
+        container.innerHTML =
+            "❌ Cannot connect to backend.";
+
+    }
+
+}
+
+
+// ======================================================
+// APPROVE
+// ======================================================
+
+async function approveVendor(id) {
+
+    const response =
+        await fetch(
+            API +
+            "/api/admin/vendors/" +
+            id +
+            "/approve",
+            {
+                method: "PUT"
+            }
+        );
+
+
+    const result =
+        await response.json();
+
+
+    alert(
+        result.message ||
+        "Vendor updated."
+    );
+
+
+    loadVendors();
+
+}
+
+
+// ======================================================
+// REJECT
+// ======================================================
+
+async function rejectVendor(id) {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to reject this vendor?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    const response =
+        await fetch(
+            API +
+            "/api/admin/vendors/" +
+            id +
+            "/reject",
+            {
+                method: "PUT"
+            }
+        );
+
+
+    const result =
+        await response.json();
+
+
+    alert(
+        result.message ||
+        "Vendor rejected."
+    );
+
+
+    loadVendors();
+
+}
+
+
+// ======================================================
+// INITIAL LOAD
+// ======================================================
+
+loadVendors();
+
+
+</script>
+
+
+</body>
+
+</html>

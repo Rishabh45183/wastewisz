@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WasteWise AI | Smart Waste Management</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">♻</span>
+            <span>Waste<span class="logo-green">Wise</span> <small>AI</small></span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#explore">Explore Waste</a>
+            <a href="#vendors">Find Recyclers</a>
+            <a href="#about">About</a>
+        </nav>
+        <button class="auth-btn" onclick="openAuthModal()">
+    👤 Login / Register
+</button>
+
+       <button class="vendor-btn" onclick="openVendorRegistration()">
+    🏢 Join as Vendor
+</button>
+
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="ai-badge">
+                🤖 AI-Powered Waste Management
+            </div>
+
+            <h1>
+                Don't throw it away.
+                <span>Know its value.</span>
+            </h1>
+
+            <p>
+                WasteWise AI helps you identify, segregate, reuse,
+                recycle and find businesses that can give your waste
+                a second life.
+            </p>
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <span class="search-icon">🔍</span>
+
+                <input
+                    type="text"
+                    id="wasteSearch"
+                    placeholder="What waste do you have? e.g. plastic bottle"
+                >
+
+                <button onclick="searchWaste()">
+                    Ask AI
+                </button>
+
+            </div>
+
+            <p class="search-hint">
+                Try: plastic bottle, old newspaper, mobile phone, food waste
+            </p>
+
+        </div>
+
+
+        <!-- Hero right card -->
+
+        <div class="hero-card">
+
+            <div class="scan-header">
+                <span>🤖</span>
+                <strong>WasteWise AI</strong>
+                <span class="online">● Online</span>
+            </div>
+
+            <div class="ai-question">
+                What should I do with this plastic bottle?
+            </div>
+
+            <div class="ai-answer">
+
+                <div class="answer-title">
+                    ♻️ Plastic Bottle
+                </div>
+
+                <div class="result-row">
+                    <span>Category</span>
+                    <strong>Recyclable</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Bin</span>
+                    <strong>Dry Waste</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Best Action</span>
+                    <strong>Recycle</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Potential Value</span>
+                    <strong>₹20–₹40/kg</strong>
+                </div>
+
+                <button class="result-button" onclick="scrollToVendors()">
+                    Find Recycler →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOUR MAIN OPTIONS ================= -->
+
+    <section class="explore" id="explore">
+
+        <div class="section-heading">
+
+            <span>SMART WASTE TOOLS</span>
+
+            <h2>
+                What do you want to do?
+            </h2>
+
+            <p>
+                Choose an option and let WasteWise guide you.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <!-- Card 1 -->
+
+            <div class="feature-card" onclick="openFeature('identify')">
+
+                <div class="feature-icon blue">
+                    🔍
+                </div>
+
+                <h3>Identify Waste</h3>
+
+                <p>
+                    Understand what type of waste you have
+                    and whether it can be recycled.
+                </p>
+
+                <span class="card-link">
+                    Identify →
+                </span>
+
+            </div>
+
+
+            <!-- Card 2 -->
+
+            <div class="feature-card" onclick="openFeature('segregate')">
+
+                <div class="feature-icon orange">
+                    🗑️
+                </div>
+
+                <h3>Segregate & Store</h3>
+
+                <p>
+                    Learn which bin to use and how to
+                    safely store different waste.
+                </p>
+
+                <span class="card-link">
+                    Learn how →
+                </span>
+
+            </div>
+
+
+            <!-- Card 3 -->
+
+            <div class="feature-card" onclick="openFeature('recycle')">
+
+                <div class="feature-icon green">
+                    ♻️
+                </div>
+
+                <h3>Reuse & Recycle</h3>
+
+                <p>
+                    Discover ways to reuse, recycle and
+                    upcycle your waste.
+                </p>
+
+                <span class="card-link">
+                    Find solutions →
+                </span>
+
+            </div>
+
+
+            <!-- Card 4 -->
+
+            <div class="feature-card" onclick="scrollToVendors()">
+
+                <div class="feature-icon purple">
+                    💰
+                </div>
+
+                <h3>Sell Your Waste</h3>
+
+                <p>
+                    Find recyclers, vendors and startups
+                    that can buy or accept your waste.
+                </p>
+
+                <span class="card-link">
+                    Find vendors →
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= AI RESULT ================= -->
+
+    <section class="ai-result-section" id="aiResultSection">
+
+        <div class="section-heading">
+
+            <span>AI RESULT</span>
+
+            <h2>Waste Analysis</h2>
+
+        </div>
+
+        <div id="aiResult" class="ai-result">
+
+            <div class="empty-result">
+                🤖
+                <p>
+                    Search for a waste item above to get an
+                    AI-powered recommendation.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WASTE CATEGORIES ================= -->
+
+    <section class="categories">
+
+        <div class="section-heading">
+
+            <span>EXPLORE</span>
+
+            <h2>Waste Categories</h2>
+
+            <p>
+                Learn how different types of waste can be managed.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <div class="category">
+                🥬
+                <h3>Organic</h3>
+                <p>Food & garden waste</p>
+            </div>
+
+            <div class="category">
+                🧴
+                <h3>Plastic</h3>
+                <p>Bottles & packaging</p>
+            </div>
+
+            <div class="category">
+                📄
+                <h3>Paper</h3>
+                <p>Newspaper & cardboard</p>
+            </div>
+
+            <div class="category">
+                📱
+                <h3>E-Waste</h3>
+                <p>Phones & electronics</p>
+            </div>
+
+            <div class="category">
+                🔩
+                <h3>Metal</h3>
+                <p>Scrap & cans</p>
+            </div>
+
+            <div class="category">
+                🍾
+                <h3>Glass</h3>
+                <p>Bottles & containers</p>
+            </div>
+
+            <div class="category">
+                👕
+                <h3>Textile</h3>
+                <p>Clothes & fabric</p>
+            </div>
+
+            <div class="category">
+                🛞
+                <h3>Other</h3>
+                <p>Special waste</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= VENDORS ================= -->
+
+    <section class="vendors" id="vendors">
+
+        <div class="section-heading">
+
+            <span>WASTE MARKETPLACE</span>
+
+            <h2>
+                Turn Waste Into Value
+            </h2>
+
+            <p>
+                Find recyclers, startups and businesses
+                that can use your waste.
+            </p>
+
+        </div>
+
+
+        <div class="vendor-grid">
+
+            <!-- Vendor 1 -->
+
+            <div class="vendor-card">
+
+                <div class="vendor-top">
+
+                    <div class="vendor-logo">
+                        ♻️
+                    </div>
+
+                    <div>
+                        <h3>Green Recycler</h3>
+                        <span class="verified">
+                            ✓ Verified
+                        </span>
+                    </div>
+
+                </div>
+
+                <p class="vendor-location">
+                    📍 Kanpur
+                </p>
+
+                <div class="vendor-tags">
+                    <span>Plastic</span>
+                    <span>Paper</span>
+                    <span>Metal</span>
+                </div>
+
+                <div class="vendor-details">
+
+                    <span>
+                        🚚 Pickup Available
+                    </span>
+
+                    <span>
+                        ⭐ 4.7
+                    </span>
+
+                </div>
+
+                <button onclick="contactVendor('Green Recycler')">
+                    Contact Vendor
+                </button>
+
+            </div>
+
+
+            <!-- Vendor 2 -->
+
+            <div class="vendor-card">
+
+                <div class="vendor-top">
+
+                    <div class="vendor-logo">
+                        📱
+                    </div>
+
+                    <div>
+                        <h3>Eco E-Waste</h3>
+                        <span class="verified">
+                            ✓ Verified
+                        </span>
+                    </div>
+
+                </div>
+
+                <p class="vendor-location">
+                    📍 Kanpur
+                </p>
+
+                <div class="vendor-tags">
+                    <span>E-Waste</span>
+                    <span>Electronics</span>
+                </div>
+
+                <div class="vendor-details">
+
+                    <span>
+                        🚚 Pickup Available
+                    </span>
+
+                    <span>
+                        ⭐ 4.8
+                    </span>
+
+                </div>
+
+                <button onclick="contactVendor('Eco E-Waste')">
+                    Contact Vendor
+                </button>
+
+            </div>
+
+
+            <!-- Vendor 3 -->
+
+            <div class="vendor-card">
+
+                <div class="vendor-top">
+
+                    <div class="vendor-logo">
+                        🌱
+                    </div>
+
+                    <div>
+                        <h3>EcoCycle Startup</h3>
+                        <span class="verified">
+                            ✓ Verified
+                        </span>
+                    </div>
+
+                </div>
+
+                <p class="vendor-location">
+                    📍 Lucknow
+                </p>
+
+                <div class="vendor-tags">
+                    <span>Plastic</span>
+                    <span>Textile</span>
+                    <span>Glass</span>
+                </div>
+
+                <div class="vendor-details">
+
+                    <span>
+                        🚚 Bulk Pickup
+                    </span>
+
+                    <span>
+                        ⭐ 4.6
+                    </span>
+
+                </div>
+
+                <button onclick="contactVendor('EcoCycle Startup')">
+                    Contact Vendor
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="how-it-works">
+
+        <div class="section-heading">
+
+            <span>SIMPLE PROCESS</span>
+
+            <h2>From Waste to Resource</h2>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">01</div>
+
+                <h3>Identify</h3>
+
+                <p>
+                    Tell our AI what waste you have.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">02</div>
+
+                <h3>Get Solution</h3>
+
+                <p>
+                    Learn how to segregate, store and recycle it.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">03</div>
+
+                <h3>Find Vendor</h3>
+
+                <p>
+                    Connect with businesses that accept your waste.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">04</div>
+
+                <h3>Create Value</h3>
+
+                <p>
+                    Turn waste into useful products or income.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="about">
+
+        <div class="footer-logo">
+            ♻️ WasteWise AI
+        </div>
+
+        <p>
+            Smart technology for a cleaner and more circular future.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#vendors">Recyclers</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 WasteWise AI. Project Prototype.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+    <script src="marketplace.js"></script>
+    <!-- AUTHENTICATION MODAL -->
+<div id="authModal" class="auth-modal">
+
+    <div class="auth-box">
+
+        <button class="auth-close" onclick="closeAuthModal()">
+            ×
+        </button>
+
+        <h2>♻️ Welcome to WasteWise AI</h2>
+
+        <p class="auth-subtitle">
+            Login or create your account
+        </p>
+
+        <!-- AUTH TABS -->
+
+        <div class="auth-tabs">
+
+            <button
+                id="userAuthTab"
+                class="auth-tab active"
+                onclick="showUserAuth()"
+            >
+                👤 User
+            </button>
+
+            <button
+                id="vendorAuthTab"
+                class="auth-tab"
+                onclick="showVendorAuth()"
+            >
+                🏢 Vendor
+            </button>
+
+        </div>
+
+
+        <!-- USER AUTH -->
+
+        <div id="userAuth">
+
+            <div class="auth-mode-buttons">
+
+                <button
+                    class="mode-btn active"
+                    onclick="showUserLogin()"
+                >
+                    Login
+                </button>
+
+                <button
+                    class="mode-btn"
+                    onclick="showUserRegister()"
+                >
+                    Register
+                </button>
+
+            </div>
+
+
+            <!-- USER LOGIN -->
+
+            <form id="userLoginForm">
+
+                <input
+                    type="email"
+                    id="userLoginEmail"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="userLoginPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Login as User
+                </button>
+
+            </form>
+
+
+            <!-- USER REGISTER -->
+
+            <form
+                id="userRegisterForm"
+                style="display:none;"
+            >
+
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="userEmail"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="userPhone"
+                    placeholder="Mobile Number"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="userPassword"
+                    placeholder="Create Password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Create User Account
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- VENDOR AUTH -->
+
+        <div
+            id="vendorAuth"
+            style="display:none;"
+        >
+
+            <div class="auth-mode-buttons">
+
+                <button
+                    class="mode-btn active"
+                    onclick="showVendorLogin()"
+                >
+                    Login
+                </button>
+
+                <button
+                    class="mode-btn"
+                    onclick="showVendorRegister()"
+                >
+                    Register
+                </button>
+
+            </div>
+
+
+            <!-- VENDOR LOGIN -->
+
+            <form id="vendorLoginForm">
+
+                <input
+                    type="email"
+                    id="vendorLoginEmail"
+                    placeholder="Vendor Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="vendorLoginPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Login as Vendor
+                </button>
+
+            </form>
+
+
+            <!-- VENDOR REGISTER -->
+
+            <form
+                id="vendorRegisterForm"
+                style="display:none;"
+            >
+
+                <input
+                    type="text"
+                    id="vendorRegisterName"
+                    placeholder="Business Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="vendorOwnerName"
+                    placeholder="Owner Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="vendorRegisterEmail"
+                    placeholder="Business Email"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    id="vendorRegisterPhone"
+                    placeholder="Mobile Number"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="vendorRegisterPassword"
+                    placeholder="Create Password"
+                    required
+                >
+
+                <button type="submit" class="auth-submit">
+                    Register as Vendor
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ======================================================
+     WASTEWISE AI - AI WASTE IDENTIFICATION
+====================================================== -->
+
+<section
+    id="aiWasteSection"
+    class="ai-waste-section"
+>
+
+    <div class="ai-waste-container">
+
+        <h2>
+            🤖 AI Waste Identifier
+        </h2>
+
+        <p>
+            Upload a photo of your waste and let
+            WasteWise AI identify it.
+        </p>
+
+
+        <div class="ai-upload-box">
+
+            <input
+                type="file"
+                id="wasteImageInput"
+                accept="image/*"
+            >
+
+
+            <button
+                type="button"
+                class="ai-identify-btn"
+                onclick="identifyWasteImage()"
+            >
+                🔍 Identify Waste
+            </button>
+
+        </div>
+
+
+        <div
+            id="aiLoading"
+            style="display:none;"
+        >
+            🤖 AI is analyzing your image...
+        </div>
+
+
+        <div
+            id="aiResult"
+            class="ai-result"
+            style="display:none;"
+        >
+
+            <h3>
+                ♻️ AI Result
+            </h3>
+
+
+            <p>
+                <strong>
+                    Waste:
+                </strong>
+
+                <span id="aiWasteName">
+                </span>
+            </p>
+
+
+            <p>
+                <strong>
+                    Confidence:
+                </strong>
+
+                <span id="aiConfidence">
+                </span>%
+            </p>
+
+
+            <p>
+                <strong>
+                    Category:
+                </strong>
+
+                <span id="aiCategory">
+                </span>
+            </p>
+
+
+            <p>
+                <strong>
+                    Recommendation:
+                </strong>
+            </p>
+
+
+            <div id="aiRecommendation">
+            </div>
+
+
+            <div id="aiValue">
+            </div>
+
+
+            <button
+                type="button"
+                onclick="findAIWasteVendors()"
+                class="ai-vendor-btn"
+            >
+                🏢 Find Verified Vendors
+            </button>
+
+
+            <div
+                id="aiVendorResult"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+</html>
